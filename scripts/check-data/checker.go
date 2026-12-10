@@ -28,7 +28,7 @@ type checker struct {
 func (c *checker) checkPub(pub *types.Pub) error {
 	idStr := strconv.Itoa(pub.CamraID)
 
-	urlStr, err := url.JoinPath("https://camra.org.uk/pubs/", idStr)
+	urlStr, err := url.JoinPath("https://camra.org.uk/pubs/", url.PathEscape(idStr))
 	if err != nil {
 		return err
 	}
